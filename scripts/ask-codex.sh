@@ -170,7 +170,7 @@ if [[ -z "$QUESTION" ]]; then
 fi
 
 # Validate codex model for safety (alphanumeric, hyphen, underscore, dot)
-if [[ ! "$CODEX_MODEL" =~ ^[a-zA-Z0-9._-]+$ ]]; then
+if [[ ! "$CODEX_MODEL" =~ ^[a-zA-Z0-9._/:-]+$ ]]; then
     echo "Error: Codex model contains invalid characters" >&2
     echo "  Model: $CODEX_MODEL" >&2
     echo "  Only alphanumeric, hyphen, underscore, dot allowed" >&2

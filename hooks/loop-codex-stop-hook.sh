@@ -125,7 +125,7 @@ AGENT_TEAMS="${STATE_AGENT_TEAMS:-false}"
 
 # Re-validate Codex Model and Effort for YAML safety (in case state.md was manually edited)
 # Use same validation patterns as setup-rlcr-loop.sh
-if [[ ! "$CODEX_EXEC_MODEL" =~ ^[a-zA-Z0-9._-]+$ ]]; then
+if [[ ! "$CODEX_EXEC_MODEL" =~ ^[a-zA-Z0-9._/:-]+$ ]]; then
     echo "Error: Invalid codex_model in state file: $CODEX_EXEC_MODEL" >&2
     end_loop "$LOOP_DIR" "$STATE_FILE" "$EXIT_UNEXPECTED"
     exit 0
@@ -135,7 +135,7 @@ if [[ ! "$CODEX_EXEC_EFFORT" =~ ^[a-zA-Z0-9_-]+$ ]]; then
     end_loop "$LOOP_DIR" "$STATE_FILE" "$EXIT_UNEXPECTED"
     exit 0
 fi
-if [[ ! "$CODEX_REVIEW_MODEL" =~ ^[a-zA-Z0-9._-]+$ ]]; then
+if [[ ! "$CODEX_REVIEW_MODEL" =~ ^[a-zA-Z0-9._/:-]+$ ]]; then
     echo "Error: Invalid review model in hook config: $CODEX_REVIEW_MODEL" >&2
     end_loop "$LOOP_DIR" "$STATE_FILE" "$EXIT_UNEXPECTED"
     exit 0

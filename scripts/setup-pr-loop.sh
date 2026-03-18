@@ -15,7 +15,7 @@ set -euo pipefail
 # ========================================
 
 # Override defaults before sourcing loop-common.sh (PR loop uses different model/effort than RLCR)
-DEFAULT_CODEX_MODEL="gpt-5.4"
+DEFAULT_CODEX_MODEL="azure/openai/gpt-5.4"
 DEFAULT_CODEX_EFFORT="medium"
 DEFAULT_CODEX_TIMEOUT=900
 DEFAULT_MAX_ITERATIONS=42
@@ -391,7 +391,7 @@ if [[ "$START_BRANCH" == *[:\#\"\'\`]* ]] || [[ "$START_BRANCH" =~ $'\n' ]]; the
 fi
 
 # Validate codex model for YAML safety
-if [[ ! "$CODEX_MODEL" =~ ^[a-zA-Z0-9._-]+$ ]]; then
+if [[ ! "$CODEX_MODEL" =~ ^[a-zA-Z0-9._/:-]+$ ]]; then
     echo "Error: Codex model contains invalid characters" >&2
     echo "  Model: $CODEX_MODEL" >&2
     echo "  Only alphanumeric, hyphen, underscore, dot allowed" >&2

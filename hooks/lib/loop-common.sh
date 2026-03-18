@@ -43,7 +43,7 @@ readonly FIELD_AGENT_TEAMS="agent_teams"
 # Both use :- so scripts can override before sourcing (e.g. PR loop sets different model/effort).
 #
 # Default model for Codex operations (same model for both plugin and skill mode)
-DEFAULT_CODEX_MODEL="${DEFAULT_CODEX_MODEL:-gpt-5.4}"
+DEFAULT_CODEX_MODEL="${DEFAULT_CODEX_MODEL:-azure/openai/gpt-5.4}"
 DEFAULT_CODEX_EFFORT="${DEFAULT_CODEX_EFFORT:-xhigh}"
 
 # Codex review markers
