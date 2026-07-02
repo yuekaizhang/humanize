@@ -19,7 +19,7 @@ PROJECT_ROOT="$(resolve_project_root)" || {
 }
 MERGED_CONFIG="$(load_merged_config "$PLUGIN_ROOT" "$PROJECT_ROOT")"
 BITLESSON_MODEL="$(get_config_value "$MERGED_CONFIG" "bitlesson_model")"
-BITLESSON_MODEL="${BITLESSON_MODEL:-haiku}"
+BITLESSON_MODEL="${BITLESSON_MODEL:-aws/anthropic/bedrock-claude-opus-4-8}"
 CODEX_FALLBACK_MODEL="$(get_config_value "$MERGED_CONFIG" "codex_model")"
 CODEX_FALLBACK_MODEL="${CODEX_FALLBACK_MODEL:-$DEFAULT_CODEX_MODEL}"
 PROVIDER_MODE="$(get_config_value "$MERGED_CONFIG" "provider_mode")"

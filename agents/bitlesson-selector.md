@@ -1,7 +1,7 @@
 ---
 name: bitlesson-selector
 description: Selects required BitLesson entries for a specific sub-task. Use before execution for every task or sub-task.
-model: haiku
+model: aws/anthropic/bedrock-claude-opus-4-8
 tools: Read, Grep
 ---
 

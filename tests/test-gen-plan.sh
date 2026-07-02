@@ -267,10 +267,10 @@ echo ""
 echo "PT-7: Agent model specification validation"
 if [[ -f "$RELEVANCE_AGENT" ]]; then
     MODEL=$(sed -n '/^---$/,/^---$/{ /^model:/{ s/^model:[[:space:]]*//p; q; } }' "$RELEVANCE_AGENT")
-    if [[ "$MODEL" == "haiku" ]]; then
-        pass "draft-relevance-checker agent uses haiku model"
+    if [[ "$MODEL" == "aws/anthropic/bedrock-claude-opus-4-8" ]]; then
+        pass "draft-relevance-checker agent uses aws/anthropic/bedrock-claude-opus-4-8 model"
     else
-        fail "draft-relevance-checker model validation" "haiku" "$MODEL"
+        fail "draft-relevance-checker model validation" "aws/anthropic/bedrock-claude-opus-4-8" "$MODEL"
     fi
 fi
 
@@ -479,13 +479,17 @@ echo ""
 echo "NT-6: Model specification - invalid model fixtures"
 
 # Helper to validate model name
-# Accepts: short aliases (exact match) or full model IDs (prefix match)
+# Accepts: short aliases (exact match), full model IDs (prefix match), or
+# provider-prefixed IDs where the family token appears after a provider path
+# (e.g. aws/anthropic/bedrock-claude-opus-4-8, azure/openai/gpt-5.5).
 validate_model_name() {
     local model="$1"
     # Exact match for short aliases
     [[ "$model" =~ ^(opus|sonnet|haiku)$ ]] || \
     # Prefix match for full model IDs
-    [[ "$model" =~ ^(claude-|gpt-|o[0-9]|gemini-) ]]
+    [[ "$model" =~ ^(claude-|gpt-|o[0-9]|gemini-) ]] || \
+    # Provider-prefixed full IDs: family token after a '/' path segment
+    [[ "$model" =~ /(.*-)?(claude-|gpt-|gemini-) ]]
 }
 
 if ! validate_model_name "invalid-model-name"; then

@@ -15,17 +15,19 @@ detect_provider() {
         return 1
     fi
 
-    if [[ "$model_name" == gpt-* ]] || [[ "$model_name" == o[0-9]* ]]; then
+    # Match anywhere in the name so provider-prefixed IDs also resolve,
+    # e.g. azure/openai/gpt-5.5 (Codex) or aws/anthropic/bedrock-claude-opus-4-8 (Claude).
+    if [[ "$model_name" == *gpt-* ]] || [[ "$model_name" =~ (^|[^a-zA-Z0-9])o[0-9] ]]; then
         echo "codex"
         return 0
     fi
 
-    if printf '%s\n' "$model_name" | grep -qiE '(^claude-)|(haiku|sonnet|opus)'; then
+    if printf '%s\n' "$model_name" | grep -qiE '(claude-)|(haiku|sonnet|opus)'; then
         echo "claude"
         return 0
     fi
 
-    echo "Error: Unknown model name '$model_name'. Expected gpt-*/o[N]-* (Codex) or claude-*/haiku/sonnet/opus (Claude)." >&2
+    echo "Error: Unknown model name '$model_name'. Expected a Codex (gpt-*/o[N]-*) or Claude (claude-*/haiku/sonnet/opus) model, optionally provider-prefixed." >&2
     return 1
 }
 

@@ -55,7 +55,7 @@ USAGE:
 
 OPTIONS:
   --codex-model <MODEL:EFFORT>
-                       Codex model and reasoning effort (default from config, fallback gpt-5.5:high)
+                       Codex model and reasoning effort (default from config, fallback azure/openai/gpt-5.5:high)
   --codex-timeout <SECONDS>
                        Timeout for the Codex query in seconds (default: 3600)
   -h, --help           Show this help message
@@ -169,11 +169,12 @@ if [[ -z "$QUESTION" ]]; then
     exit 1
 fi
 
-# Validate codex model for safety (alphanumeric, hyphen, underscore, dot)
-if [[ ! "$CODEX_MODEL" =~ ^[a-zA-Z0-9._-]+$ ]]; then
+# Validate codex model for safety (alphanumeric, hyphen, underscore, dot, slash, colon)
+# (slash/colon support provider-prefixed model names, e.g. azure/openai/gpt-5.5)
+if [[ ! "$CODEX_MODEL" =~ ^[a-zA-Z0-9._/:-]+$ ]]; then
     echo "Error: Codex model contains invalid characters" >&2
     echo "  Model: $CODEX_MODEL" >&2
-    echo "  Only alphanumeric, hyphen, underscore, dot allowed" >&2
+    echo "  Only alphanumeric, hyphen, underscore, dot, slash, colon allowed" >&2
     exit 1
 fi
 
